@@ -1,4 +1,4 @@
-﻿cls
+﻿
 <#
 program pro automatickou synchronizaci souboru a slozek v pocitaci (z disku C: ) na ruzne USB jednotky
 jednotky maji ruzne velikosti napr. 16Gb, 32Gb, 64 a vice mam take v boxu stary SSD disk ktery na 128 Gb
@@ -216,8 +216,8 @@ robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2
 robocopy "C:\Users\DELL\Documents\zaloha\login" "$jednotka_pismeno\RoboCopy\login" *.* /MIR
 robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\RoboCopy\navody" *.* /MIR
 
-# robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
-robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
+# robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR  /XD "C:\Users\DELL\Documents\GitHub"
+robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
 
 # pridano 14.5.2026 - C:\Users\DELL\Videos\_RUZNE\F
 # robocopy "C:\Users\DELL\Videos\_RUZNE\F" "$jednotka_pismeno\F" *.* /MIR
@@ -226,7 +226,7 @@ robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /M
 robocopy "C:\Users\DELL\Pictures" "$jednotka_pismeno\RoboCopy\Pictures" *.* /MIR
 robocopy "C:\Users\DELL\Music" "$jednotka_pismeno\RoboCopy\Music" *.* /MIR
 
-# /XD exclude directory "C:\Users\DELL\Documents\Visual Studio 2022" FYNGUJE, VYZKOUSENO
+# /XD exclude directory "C:\Users\DELL\Documents\Visual Studio 2022" FUNGUJE, VYZKOUSENO
 # REM v adresari "Documents" vynecha slozku "Visual Studio 2022"
 
 $datum = "{0:dd.MM.yyyy HH:mm:ss}" -f (Get-Date)
@@ -246,7 +246,7 @@ robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2
 robocopy "C:\Users\DELL\Documents\zaloha\login" "$jednotka_pismeno\RoboCopy\login" *.* /MIR
 robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\RoboCopy\navody" *.* /MIR
 
-robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
+robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
 robocopy "C:\Users\DELL\Pictures" "$jednotka_pismeno\RoboCopy\Pictures" *.* /MIR
 robocopy "C:\Users\DELL\Videos" "$jednotka_pismeno\RoboCopy\Videos" *.* /MIR
 robocopy "C:\Users\DELL\Music" "$jednotka_pismeno\RoboCopy\Music" *.* /MIR
@@ -278,7 +278,7 @@ robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2
 robocopy "C:\Users\DELL\Documents\zaloha\login" "$jednotka_pismeno\RoboCopy\login" *.* /MIR
 robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\RoboCopy\navody" *.* /MIR
 
-robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
+robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
 
 robocopy "C:\Users\DELL\Pictures" "$jednotka_pismeno\RoboCopy\Pictures" *.* /MIR
 robocopy "C:\Users\DELL\Videos" "$jednotka_pismeno\RoboCopy\Videos" *.* /MIR
@@ -305,7 +305,7 @@ robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2
 # z televizni flesky adresar "F" do pocotace synchronizuje (obracene) <<<<
 robocopy "$jednotka_pismeno\F" "C:\Users\DELL\Videos\_RUZNE\F" *.* /MIR /XD "$jednotka_pismeno\F\cssr" /XD "$jednotka_pismeno\F\oblibene"
 
-robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
+robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
 robocopy "C:\Users\DELL\Pictures" "$jednotka_pismeno\RoboCopy\Pictures" *.* /MIR
 robocopy "C:\Users\DELL\Videos" "$jednotka_pismeno\RoboCopy\Videos" *.* /MIR
 robocopy "C:\Users\DELL\Music" "$jednotka_pismeno\RoboCopy\Music" *.* /MIR
@@ -336,18 +336,20 @@ if (
 ( $jednotka_sn -like $pole_usb_sn[3] ) -and # tady misto -or musi byt -and (obe podminky musi byt splneny, ne jedna znich)
 ( $jednotka_size -eq 31914086400  ) # type Uint64, upraveno 3.4.2026
 ) {
-Write-Host -ForegroundColor Blue "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
+
 #echo "323232" ; sleep $cekej
 
-robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2026
+Write-Host -ForegroundColor Blue "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
 sleep $cekej
+
+robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2026
 
 # robocopy "C:\Users\DELL\Documents\zaloha\dvd_katalog" "$jednotka_pismeno\dvd_katalog" *.* /MIR
 robocopy "C:\Users\DELL\Documents\zaloha\login" "$jednotka_pismeno\login" *.* /MIR
 robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\navody" *.* /MIR
 
-# robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
-robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\zaloha\vypalit_na_BD"
+# robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
+robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
 
 # /XD exclude directory "C:\Users\DELL\Documents\Visual Studio 2022" FYNGUJE, VYZKOUSENO
 # REM v adresari "Documents" vynecha slozku "Visual Studio 2022"
@@ -371,15 +373,19 @@ if (
 #( $jednotka_size -eq 4022161920 ) # Uint64, 4GB Sd karta v redukci # odebrano 22.9.2026, dale nepouzivano
 ( $jednotka_size -eq 7739988480 ) # Uint64, 8GB Sd karta v redukci # 22.9.2026 zmeneno na SD kartu 8Gb (nalez z knihobudky)
 ) {
-Write-Host -ForegroundColor Blue "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
-#echo "4gb4gb4gb" ; sleep $cekej
 
-Remove-Item "$jednotka_pismeno\*_registr.rar" -Force # vymaze vsechny stary zalohy registru
-Copy-Item "C:\Users\DELL\Documents\zaloha\*_registr.rar" "$jednotka_pismeno\" -Force # a pak nakopiruje novou
+#echo "8gb 8 gb" ; sleep $cekej
+
+Write-Host -ForegroundColor Blue "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
+sleep $cekej
+
+#Remove-Item "$jednotka_pismeno\*_registr.rar" -Force # vymaze vsechny stary zalohy registru
+#Copy-Item "C:\Users\DELL\Documents\zaloha\*_registr.rar" "$jednotka_pismeno\" -Force # a pak nakopiruje novou
 
 robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 11.9.2026
 robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\RoboCopy\navody" *.* /MIR # pridano 11.9.2026
 robocopy "C:\Users\DELL\Documents\zaloha\moje_prace" "$jednotka_pismeno\RoboCopy\moje_prace" *.* /MIR # pridano 22.8.2026
+robocopy "C:\Users\DELL\Documents\zaloha\ruzne" "$jednotka_pismeno\RoboCopy\ruzne" *.* /MIR
 
 robocopy "C:\Users\DELL\Documents\QL_SAVE" "$jednotka_pismeno\RoboCopy\QL_SAVE" *.* /MIR # 22.8.2026 pridano
 robocopy "C:\Users\DELL\Documents\Lua52_Win32" "$jednotka_pismeno\RoboCopy\Lua52_Win32" *.* /MIR
@@ -391,8 +397,8 @@ robocopy "C:\Users\DELL\Documents\ps1" "$jednotka_pismeno\RoboCopy\ps1" *.* /MIR
 #robocopy "$jednotka_pismeno\" "C:\Users\DELL\Documents\zaloha\GPS-ka\" *.* /MIR
 Copy-Item "C:\Users\DELL\Documents\zaloha\bookmarks.html" "$jednotka_pismeno\bookmarks.html" -Force
 Copy-Item "C:\Users\DELL\Documents\zaloha\bookmarks.json" "$jednotka_pismeno\bookmarks.json" -Force
-Copy-Item "C:\Users\DELL\Documents\zaloha\firefox_hesla.csv" "$jednotka_pismeno\firefox_hesla.csv" -Force
-#Copy-Item "C:\Users\DELL\Documents\zaloha\firefox_hesla.rar" "$jednotka_pismeno\firefox_hesla.rar" -Force # opraveno 23.4.2026
+#Copy-Item "C:\Users\DELL\Documents\zaloha\firefox_hesla.csv" "$jednotka_pismeno\firefox_hesla.csv" -Force
+Copy-Item "C:\Users\DELL\Documents\zaloha\hesla.rar" "$jednotka_pismeno\hesla.rar" -Force # opraveno 23.4.2026
 Copy-Item "C:\Users\DELL\Documents\zaloha\login.rar" "$jednotka_pismeno\login.rar" -Force
 
 # upraveno 5.9.2026
@@ -400,15 +406,6 @@ Remove-Item "$jednotka_pismeno\*_registr.rar" -Force # vymaze vsechny stary zalo
 Copy-Item "C:\Users\DELL\Documents\zaloha\*_registr.rar" "$jednotka_pismeno\" -Force # a pak nakopiruje novou
 # kdyby se v jeden den zalohovalo 2x (stejne datum prefixu nazvu tak to vymaze ale zase to tam nakopiruje znova...
 # konec, upraveno 5.9.2026 - funguje kopirovani pres nahradni znaky, hvezdicka nahrada za retezec apod.
-
-robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2026
-
-robocopy "C:\Users\DELL\Documents\zaloha\login" "$jednotka_pismeno\RoboCopy\login" *.* /MIR
-robocopy "C:\Users\DELL\Documents\zaloha\ruzne" "$jednotka_pismeno\RoboCopy\ruzne" *.* /MIR
-# robocopy "C:\Users\DELL\Documents\zaloha\dvd_katalog" "$jednotka_pismeno\RoboCopy\dvd_katalog" *.* /MIR
-robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\RoboCopy\navody" *.* /MIR
-#robocopy "C:\Users\DELL\Documents\zaloha\moje_prace" "$jednotka_pismeno\RoboCopy\moje_prace" *.* /MIR
-# ^^ neveslo se uz 
 
 $datum = "{0:dd.MM.yyyy HH:mm:ss}" -f (Get-Date)
 #echo $datum
@@ -420,8 +417,11 @@ if (
 ( $jednotka_size -eq 4022161920 ) # Uint64, 4GB Sd karta v redukci # odebrano 22.9.2026, dale nepouzivano
 #( $jednotka_size -eq 7739988480 ) # Uint64, 8GB Sd karta v redukci # 22.9.2026 zmeneno na SD kartu 8Gb (nalez z knihobudky)
 ) {
-Write-Host -ForegroundColor Blue "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
+
 #echo "4gb4gb4gb" ; sleep $cekej
+
+Write-Host -ForegroundColor Blue "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
+sleep $cekej
 
 Remove-Item "$jednotka_pismeno\*_registr.rar" -Force # vymaze vsechny stary zalohy registru
 Copy-Item "C:\Users\DELL\Documents\zaloha\*_registr.rar" "$jednotka_pismeno\" -Force # a pak nakopiruje novou
@@ -432,8 +432,8 @@ robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\RoboCopy\nav
 #robocopy "$jednotka_pismeno\" "C:\Users\DELL\Documents\zaloha\GPS-ka\" *.* /MIR
 Copy-Item "C:\Users\DELL\Documents\zaloha\bookmarks.html" "$jednotka_pismeno\bookmarks.html" -Force
 Copy-Item "C:\Users\DELL\Documents\zaloha\bookmarks.json" "$jednotka_pismeno\bookmarks.json" -Force
-Copy-Item "C:\Users\DELL\Documents\zaloha\firefox_hesla.csv" "$jednotka_pismeno\firefox_hesla.csv" -Force
-#Copy-Item "C:\Users\DELL\Documents\zaloha\firefox_hesla.rar" "$jednotka_pismeno\firefox_hesla.rar" -Force # opraveno 23.4.2026
+#Copy-Item "C:\Users\DELL\Documents\zaloha\hesla.csv" "$jednotka_pismeno\firefox_hesla.csv" -Force
+Copy-Item "C:\Users\DELL\Documents\zaloha\hesla.rar" "$jednotka_pismeno\hesla.rar" -Force # opraveno 23.4.2026
 Copy-Item "C:\Users\DELL\Documents\zaloha\login.rar" "$jednotka_pismeno\login.rar" -Force
 
 # upraveno 5.9.2026
@@ -459,6 +459,7 @@ Set-Content -Path "$jednotka_pismeno\Robocopy\last_sync_time-date_info.txt" -Enc
 # pridano 3.6.2026 externi Hdd Western Digital - 4 Tb [12] vsechno
 # "WXF2E21E6V2F    " takto je to dobre ? ( zkotrolavat pres $neco.lenght )
 if ( $jednotka_sn -like $pole_usb_sn[12] ) {
+
 #echo "aaaaaazzzzzz" ; #sleep $cekej
 
 Write-Host -ForegroundColor DarkCyan "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
@@ -470,7 +471,7 @@ robocopy "C:\tools" "$jednotka_pismeno\RoboCopy\tools" *.* /MIR # pridano 23.4.2
 robocopy "C:\Users\DELL\Documents\zaloha\login" "$jednotka_pismeno\login" *.* /MIR
 robocopy "C:\Users\DELL\Documents\ubuntu\navody" "$jednotka_pismeno\navody" *.* /MIR
 
-robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR
+robocopy "C:\Users\DELL\Documents" "$jednotka_pismeno\RoboCopy\Documents" *.* /MIR /XD "C:\Users\DELL\Documents\GitHub"
 
 robocopy "C:\Users\DELL\Pictures" "$jednotka_pismeno\RoboCopy\Pictures" *.* /MIR
 robocopy "C:\Users\DELL\Videos" "$jednotka_pismeno\RoboCopy\Videos" *.* /MIR
@@ -491,8 +492,9 @@ if (
 ( $jednotka_size -eq 62545029120 ) # velikost interni SD karta, 64 Gb ( po zformatovani FAT32 )
 ) {
 
+#echo "4gb4gb4gb" ; sleep $cekej
+
 Write-Host -ForegroundColor Magenta "$jednotka_pismeno $s GB, $jednotka_model, SN - $jednotka_sn"
-echo "telefon vnitrni SD karta 64Gb"
 sleep $cekej
 
 #echo $jednotka_size
